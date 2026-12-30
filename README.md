@@ -36,13 +36,10 @@ Both downloads are on the [newest release](https://github.com/4twenty42/SnowPals
 **Windows:** double-click `Snow Pals Setup.exe`. It installs for you only, asks no administrator questions, and opens.
 If you see "Windows protected your PC", press **More info**, then **Run anyway**.
 
-**Mac:** open `Snow Pals.dmg` and drag Snow Pals into Applications. The first time:
+The warning is there because the Windows app is not signed with a paid developer certificate.
 
-1. Open Snow Pals. When the warning appears, press **Done**.
-2. Open **System Settings > Privacy & Security**, scroll down and press **Open Anyway** (it is there for about an hour).
-3. Type your Mac password.
-
-The warnings are there because the app is not signed with a paid developer certificate.
+**Mac:** open `Snow Pals.dmg`, drag Snow Pals into Applications, and open it. The first time, your Mac asks whether you want to
+open an app from the internet: press **Open**. It is signed, and checked by Apple.
 
 ## Using it
 
@@ -69,6 +66,10 @@ npm run dist     # the installer for the computer you are on, in dist/out
 
 Both installers are built and tried by GitHub Actions (`.github/workflows/build.yml`): run **build** by hand from the Actions
 tab, or push a tag such as `v1.0.0`. Ordinary pushes and pull requests only run the tests, which costs far less.
+
+GitHub has no developer certificate, so its Mac installer is only for the check. It makes a **draft** release with the Windows
+installer. Make the Mac one to share on a Mac that has the certificate, with `npm run release:mac` (`scripts/release-mac.sh`
+says what it needs), add it to the draft as `Snow.Pals.dmg`, and publish.
 
 | Folder | What is in it |
 | --- | --- |

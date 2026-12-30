@@ -33,7 +33,7 @@ nsis:
 mac:
   icon: dist/icons/icon.icns
   category: public.app-category.entertainment
-  # Left unsigned here; scripts/after-pack.cjs signs the finished app for no particular developer.
+  # Left unsigned here; scripts/after-pack.cjs signs the finished app.
   identity: null
   target:
     - target: dmg

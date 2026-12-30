@@ -13,6 +13,7 @@
     "build": "node scripts/build.mjs",
     "start": "npm run build && electron dist/app",
     "dist": "npm run build && electron-builder --publish never",
+    "release:mac": "bash scripts/release-mac.sh",
     "lint": "eslint .",
     "test": "node --test \"test/*.test.mjs\""
   },

@@ -1,5 +1,6 @@
 # Tests on every push to main and every pull request (on Linux, the cheapest). The two installers are built only when
-# asked: run this workflow by hand, or push a tag such as v1.0.0. They end up together on a release.
+# asked: run this workflow by hand, or push a tag such as v1.0.0. The Windows one ends up on a draft release. The Mac one here
+# is not signed for a developer, so it is only tried out: scripts/release-mac.sh makes the one to share, to add to the draft.
 name: build
 
 on:
@@ -76,9 +77,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
+          name: windows
           path: out
-          merge-multiple: true
-      - name: Put both on a release
+      - name: Start a draft release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -88,6 +89,6 @@ jobs:
             tag="v$(node -p "require('./package.json').version")"
             if gh release view "$tag" > /dev/null 2>&1; then tag="$tag-build.$GITHUB_RUN_NUMBER"; fi
           fi
-          gh release create "$tag" "out/Snow Pals Setup.exe#Snow Pals Setup.exe" "out/Snow Pals.dmg#Snow Pals.dmg" \
+          gh release create "$tag" "out/Snow Pals Setup.exe#Snow Pals Setup.exe" --draft \
             --target "$GITHUB_SHA" --title "Snow Pals $tag" \
             --notes "Windows: Snow Pals Setup.exe. Mac: Snow Pals.dmg. How to open them the first time is in the README."
